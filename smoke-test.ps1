@@ -207,7 +207,7 @@ function Count-Lines($t, [string[]]$Parts) {
 }
 $checks = @(
     @{ Id = '1b'; Name = 'Logger reader (cg-logger) got the reading';   Test = { param($t) $n = Count-Lines $t '[Telemetry] seq=', "$tag-normal"; @(($n -ge 1), "$n line(s)") } }
-    @{ Id = '1c'; Name = 'Analytics reader: NORMAL, no alert';          Test = { param($t) $n = Count-Lines $t '[Alerts] NORMAL', "$tag-normal"; $a = Count-Lines $t 'ALERT', "$tag-normal"; @(($n -ge 1 -and $a -eq 0), "normal=$n alerts=$a") } }
+    @{ Id = '1c'; Name = 'Analytics reader: NORMAL, no alert';          Test = { param($t) $n = Count-Lines $t '[Alerts] NORMAL', "$tag-normal"; $a = Count-Lines $t '-> equipment-alerts', "$tag-normal"; @(($n -ge 1 -and $a -eq 0), "normal=$n alerts=$a") } }
     @{ Id = '2';  Name = 'Warm reading -> WARNING alert handled';       Test = { param($t) $a = Count-Lines $t 'ALERT WARNING', "$tag-warn"; $h = Count-Lines $t 'WARNING EQUIPMENT ALERT', "device=$tag-warn"; @(($a -ge 1 -and $h -ge 1), "raised=$a handled=$h") } }
     @{ Id = '3';  Name = 'Hot reading -> CRITICAL alert handled';       Test = { param($t) $a = Count-Lines $t 'ALERT CRITICAL', "$tag-crit"; $h = Count-Lines $t 'CRITICAL EQUIPMENT ALERT', "device=$tag-crit"; @(($a -ge 1 -and $h -ge 1), "raised=$a handled=$h") } }
     @{ Id = '5b'; Name = 'RESTART command handled once';                Test = { param($t) $n = Count-Lines $t 'Restarting device', "$tag-cmd"; @(($n -eq 1), "$n time(s)") } }
