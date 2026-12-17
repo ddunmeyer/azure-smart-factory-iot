@@ -1,0 +1,20 @@
+# Secrets: connection strings and keys never go in the repo
+.env
+local.settings.json
+*.publishsettings
+azure-resources.ps1
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# .NET build output
+bin/
+obj/
+*.user
+
+# Local backups and editor files
+*.original
+.vs/
+.vscode/
